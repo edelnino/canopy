@@ -922,6 +922,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   initSmoothScroll();
   initActiveNav();
 
+  if (isOwnerMode() && supabaseClient) {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) {
+      openModal();
+    }
+  }
+
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
