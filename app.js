@@ -79,8 +79,42 @@ let state = {
   testimonialIndex: 0
 };
 
-// Load from localStorage or default
-function loadData() {
+// ─── SUPABASE CONFIGURATION ──────────────────────────────────────────────────
+// Ganti dengan URL dan Anon Key dari Project Settings -> API di Supabase Anda
+const SUPABASE_URL = 'https://jchpgqghenxqjnxmfast.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_sm-9Z6IoyG2qCC6K9GwKbA_rACRc7DR';
+const supabaseClient = (typeof window !== 'undefined' && window.supabase && SUPABASE_URL !== 'YOUR_SUPABASE_URL')
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+// Load from Supabase (if configured), or localStorage / default
+async function loadData() {
+  if (supabaseClient) {
+    try {
+      const { data, error } = await supabaseClient
+        .from('portfolio')
+        .select('*')
+        .order('sort_order', { ascending: true });
+      if (!error && data && data.length > 0) {
+        state.portfolio = data.map(row => ({
+          id: row.id,
+          title: row.title,
+          category: row.category,
+          location: row.location || '',
+          year: row.year || '',
+          area: row.area || '',
+          desc: row.description || '',
+          image: row.image || 'assets/portfolio_1.png',
+          featured: !!row.featured,
+          visible: row.visible !== false,
+          tags: Array.isArray(row.tags) ? row.tags : []
+        }));
+        return;
+      }
+    } catch (err) {
+      console.warn('Supabase load fallback:', err);
+    }
+  }
   try {
     const saved = localStorage.getItem('cm_portfolio');
     const savedSettings = localStorage.getItem('cm_settings');
@@ -89,9 +123,43 @@ function loadData() {
   } catch { state.portfolio = JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO)); }
 }
 
-function saveData() {
+async function saveData() {
   localStorage.setItem('cm_portfolio', JSON.stringify(state.portfolio));
   localStorage.setItem('cm_settings', JSON.stringify(state.settings));
+
+  if (!supabaseClient) return;
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) return;
+
+    const rows = state.portfolio.map((item, idx) => ({
+      id: item.id,
+      title: item.title,
+      category: item.category,
+      location: item.location || '',
+      year: item.year || '',
+      area: item.area || '',
+      description: item.desc || '',
+      image: item.image || 'assets/portfolio_1.png',
+      featured: !!item.featured,
+      visible: item.visible !== false,
+      tags: Array.isArray(item.tags) ? item.tags : [],
+      sort_order: idx
+    }));
+
+    const { data: existing } = await supabaseClient.from('portfolio').select('id');
+    const currentIds = new Set(rows.map(r => r.id));
+    const toDelete = (existing || []).map(r => r.id).filter(id => !currentIds.has(id));
+    if (toDelete.length > 0) {
+      await supabaseClient.from('portfolio').delete().in('id', toDelete);
+    }
+    if (rows.length > 0) {
+      const { error } = await supabaseClient.from('portfolio').upsert(rows, { onConflict: 'id' });
+      if (error) console.error('Supabase save error:', error);
+    }
+  } catch (err) {
+    console.error('Supabase sync failed:', err);
+  }
 }
 
 // ─── HELPERS ──────────────────────────────────────────────────────────────────
@@ -207,30 +275,72 @@ function renderPortfolio() {
   loadMore.style.display = state.shownCount < state.filteredItems.length ? 'inline-flex' : 'none';
 }
 
+const OWNER_KEY = 'canopy2026';
+
+function isOwnerMode() {
+  const path = window.location.pathname.replace(/\/+$/, '');
+  if (path.endsWith('/admin')) {
+    sessionStorage.setItem('cm_owner', '1');
+    return true;
+  }
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('admin') === OWNER_KEY) {
+    sessionStorage.setItem('cm_owner', '1');
+    return true;
+  }
+  return sessionStorage.getItem('cm_owner') === '1';
+}
+
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeImageUrl(url) {
+  if (!url || typeof url !== 'string') return 'assets/portfolio_1.png';
+  const trimmed = url.trim();
+  if (trimmed.startsWith('assets/') || trimmed.startsWith('data:image/') || trimmed.startsWith('https://')) {
+    return escapeHtml(trimmed);
+  }
+  return 'assets/portfolio_1.png';
+}
+
 function createPortfolioCard(item, idx) {
   const div = document.createElement('div');
   div.className = 'portfolio-card';
   div.dataset.id = item.id;
   div.dataset.idx = idx;
 
+  const safeTitle = escapeHtml(item.title);
+  const safeImage = sanitizeImageUrl(item.image);
+  const safeId = escapeHtml(item.id);
+  const safeLoc = escapeHtml(item.location);
+  const safeYear = escapeHtml(item.year);
+  const safeArea = escapeHtml(item.area);
+
   div.innerHTML = `
     <div class="portfolio-img-wrap">
-      <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.src='assets/portfolio_1.png'">
-      <div class="portfolio-cat-badge">${categoryLabel(item.category)}</div>
+      <img src="${safeImage}" alt="${safeTitle}" loading="lazy" onerror="this.src='assets/portfolio_1.png'">
+      <div class="portfolio-cat-badge">${escapeHtml(categoryLabel(item.category))}</div>
       ${item.featured ? '<div class="portfolio-featured-badge">⭐ Unggulan</div>' : ''}
       <div class="portfolio-overlay">
         <div class="portfolio-overlay-actions">
-          <button class="portfolio-action-btn view-btn" data-id="${item.id}">🔍 Lihat</button>
-          <button class="portfolio-action-btn edit btn-edit-item" data-id="${item.id}">✏ Edit</button>
+          <button class="portfolio-action-btn view-btn" data-id="${safeId}">🔍 Lihat</button>
+          ${isOwnerMode() ? `<button class="portfolio-action-btn edit btn-edit-item" data-id="${safeId}">✏ Edit</button>` : ''}
         </div>
       </div>
     </div>
     <div class="portfolio-info">
-      <h3>${item.title}</h3>
+      <h3>${safeTitle}</h3>
       <div class="portfolio-meta">
-        ${item.location ? `<span class="portfolio-meta-item">📍 ${item.location}</span>` : ''}
-        ${item.year ? `<span class="portfolio-meta-item">📅 ${item.year}</span>` : ''}
-        ${item.area ? `<span class="portfolio-meta-item">📐 ${item.area}</span>` : ''}
+        ${item.location ? `<span class="portfolio-meta-item">📍 ${safeLoc}</span>` : ''}
+        ${item.year ? `<span class="portfolio-meta-item">📅 ${safeYear}</span>` : ''}
+        ${item.area ? `<span class="portfolio-meta-item">📐 ${safeArea}</span>` : ''}
       </div>
     </div>
   `;
@@ -242,10 +352,13 @@ function createPortfolioCard(item, idx) {
   });
 
   // edit
-  div.querySelector('.btn-edit-item').addEventListener('click', e => {
-    e.stopPropagation();
-    openEditModal(item.id);
-  });
+  const editBtn = div.querySelector('.btn-edit-item');
+  if (editBtn) {
+    editBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      openEditModal(item.id);
+    });
+  }
 
   // click card = lightbox
   div.addEventListener('click', () => openLightbox(idx));
@@ -321,7 +434,67 @@ function initLightbox() {
 }
 
 // ─── MODAL ────────────────────────────────────────────────────────────────────
+async function updateOwnerAuthUI() {
+  const loginBox = document.getElementById('owner-login-box');
+  const adminContent = document.getElementById('owner-admin-content');
+  const logoutBtn = document.getElementById('btn-owner-logout');
+  if (!loginBox || !adminContent) return;
+
+  if (!supabaseClient) {
+    loginBox.style.display = 'none';
+    adminContent.style.display = 'block';
+    if (logoutBtn) logoutBtn.style.display = 'none';
+    return;
+  }
+
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (session) {
+    loginBox.style.display = 'none';
+    adminContent.style.display = 'block';
+    if (logoutBtn) logoutBtn.style.display = 'inline-flex';
+  } else {
+    loginBox.style.display = 'block';
+    adminContent.style.display = 'none';
+    if (logoutBtn) logoutBtn.style.display = 'none';
+  }
+}
+
+function initOwnerAuth() {
+  const loginBtn = document.getElementById('btn-owner-login');
+  const logoutBtn = document.getElementById('btn-owner-logout');
+
+  if (loginBtn) {
+    loginBtn.addEventListener('click', async () => {
+      if (!supabaseClient) return;
+      const email = document.getElementById('owner-email').value.trim();
+      const password = document.getElementById('owner-password').value;
+      if (!email || !password) { toast('Email dan password wajib diisi', 'error'); return; }
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Memeriksa...';
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'Masuk';
+      if (error) {
+        toast('Login gagal: ' + error.message, 'error');
+      } else {
+        toast('Login berhasil!', 'success');
+        await updateOwnerAuthUI();
+      }
+    });
+  }
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+      if (!supabaseClient) return;
+      await supabaseClient.auth.signOut();
+      toast('Anda telah keluar', 'success');
+      await updateOwnerAuthUI();
+    });
+  }
+}
+
 function openModal() {
+  updateOwnerAuthUI();
   document.getElementById('edit-modal').classList.add('open');
   document.body.style.overflow = 'hidden';
   renderModalList();
@@ -343,7 +516,15 @@ function activateTab(name) {
 }
 
 function initModal() {
-  document.getElementById('btn-edit-portfolio').addEventListener('click', openModal);
+  const btnEditPortfolio = document.getElementById('btn-edit-portfolio');
+  if (btnEditPortfolio) {
+    if (isOwnerMode()) {
+      btnEditPortfolio.style.display = 'inline-flex';
+      btnEditPortfolio.addEventListener('click', openModal);
+    } else {
+      btnEditPortfolio.remove();
+    }
+  }
   document.getElementById('modal-close').addEventListener('click', closeModal);
   document.getElementById('edit-modal').addEventListener('click', e => {
     if (e.target === document.getElementById('edit-modal')) closeModal();
@@ -367,14 +548,14 @@ function renderModalList() {
     return;
   }
   list.innerHTML = state.portfolio.map(item => `
-    <div class="list-item" data-id="${item.id}">
-      <img class="list-item-img" src="${item.image}" alt="${item.title}" onerror="this.src='assets/portfolio_1.png'">
+    <div class="list-item" data-id="${escapeHtml(item.id)}">
+      <img class="list-item-img" src="${sanitizeImageUrl(item.image)}" alt="${escapeHtml(item.title)}" onerror="this.src='assets/portfolio_1.png'">
       <div class="list-item-info">
-        <div class="list-item-title">${item.title}</div>
+        <div class="list-item-title">${escapeHtml(item.title)}</div>
         <div class="list-item-meta">
-          <span class="cat-chip">${categoryLabel(item.category)}</span>
-          ${item.location ? `<span>📍 ${item.location}</span>` : ''}
-          ${item.year ? `<span>📅 ${item.year}</span>` : ''}
+          <span class="cat-chip">${escapeHtml(categoryLabel(item.category))}</span>
+          ${item.location ? `<span>📍 ${escapeHtml(item.location)}</span>` : ''}
+          ${item.year ? `<span>📅 ${escapeHtml(item.year)}</span>` : ''}
           ${!item.visible ? '<span style="color:#ef4444">Tersembunyi</span>' : ''}
           ${item.featured ? '<span style="color:#FFD700">⭐ Unggulan</span>' : ''}
         </div>
@@ -513,7 +694,7 @@ function hidePreview() {
 function renderTagsUI() {
   const list = document.getElementById('tags-list');
   list.innerHTML = state.currentTags.map(t => `
-    <span class="tag-chip">${t}<button class="tag-remove" data-tag="${t}">×</button></span>
+    <span class="tag-chip">${escapeHtml(t)}<button class="tag-remove" data-tag="${escapeHtml(t)}">×</button></span>
   `).join('');
   list.querySelectorAll('.tag-remove').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -724,8 +905,9 @@ function initActiveNav() {
 }
 
 // ─── INIT ALL ─────────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  loadData();
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadData();
+  initOwnerAuth();
   initNavbar();
   initCounters();
   initReveal();
