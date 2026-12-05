@@ -1250,3 +1250,49 @@ ul { list-style: none; }
   border-color: rgba(255, 107, 0, 0.5) !important;
   transform: translateY(-2px) !important;
 }
+
+/* 4. Klien Kami: Logo mark + hover name tooltip */
+.client-logo-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  cursor: pointer;
+}
+.client-mark {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.85);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+.client-logo-box:hover .client-mark {
+  transform: scale(1.06);
+  color: var(--accent-orange);
+}
+.client-logo-box::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: #0f172a;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 107, 0, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 20;
+}
+.client-logo-box:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
