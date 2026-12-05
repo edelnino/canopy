@@ -8,60 +8,67 @@
 // ─── DEFAULT PORTFOLIO DATA ───────────────────────────────────────────────────
 const DEFAULT_PORTFOLIO = [
   {
-    id: 1, title: 'Kanopi Membran Mall Summarecon',
-    category: 'komersial', location: 'Tangerang', year: 2023,
-    area: '1.200 m²', desc: 'Pemasangan kanopi membran PTFE untuk area parkir terbuka mall Summarecon, memberikan perlindungan premium dari sinar UV dan hujan.',
-    image: 'assets/portfolio_1.png', visible: true, featured: true,
-    tags: ['PTFE', 'Parkir', 'Komersial']
+    id: 1, title: 'Kanopi Awning Merah Gedung Klasik',
+    category: 'komersial', location: 'Jakarta', year: 2023,
+    area: '350 m²', desc: 'Pemasangan kanopi awning merah maroon pada fasad gedung komersial bergaya klasik, memberikan perlindungan dari panas dan hujan.',
+    image: 'assets/proyek/IMG20221112080850_Original.jpeg', visible: true, featured: true,
+    tags: ['Awning', 'Komersial', 'Fasad']
   },
   {
-    id: 2, title: 'Shade Structure Kolam Renang Hotel',
-    category: 'hospitality', location: 'Bali', year: 2023,
-    area: '480 m²', desc: 'Pemasangan kanopi membran elegan di area kolam renang resort bintang 5 di Bali dengan desain yang harmonis dengan alam sekitar.',
-    image: 'assets/portfolio_2.png', visible: true, featured: true,
-    tags: ['Resort', 'Pool', 'Hospitality']
+    id: 2, title: 'Canopy Membrane Puncak Raya Hotel',
+    category: 'hospitality', location: 'Puncak, Bogor', year: 2023,
+    area: '420 m²', desc: 'Struktur kanopi membran lengkung putih di area balkon dan lobi Puncak Raya Hotel dengan rangka baja kokoh dan desain elegan.',
+    image: 'assets/proyek/IMG20230223144321_Original.jpeg', visible: true, featured: true,
+    tags: ['Hotel', 'Membran Putih', 'Hospitality']
   },
   {
-    id: 3, title: 'Atap Membran Area Parkir Stadion',
-    category: 'olahraga', location: 'Jakarta', year: 2022,
-    area: '3.500 m²', desc: 'Proyek kanopi membran skala besar untuk area parkir stadion nasional dengan bentang lebar tanpa kolom tengah.',
-    image: 'assets/portfolio_3.png', visible: true, featured: false,
-    tags: ['Stadion', 'Bentang Lebar', 'HDPE']
+    id: 3, title: 'Shade Sail Kolam Renang',
+    category: 'olahraga', location: 'Jabodetabek', year: 2023,
+    area: '280 m²', desc: 'Pemasangan shade sail / kanopi membran di atas area kolam renang untuk mengurangi paparan sinar UV secara optimal.',
+    image: 'assets/proyek/20190826_120817_Original.jpeg', visible: true, featured: true,
+    tags: ['Kolam Renang', 'Shade Sail', 'UV Protection']
   },
   {
-    id: 4, title: 'Carport Membran Rumah Mewah',
-    category: 'residensial', location: 'BSD City', year: 2024,
-    area: '120 m²', desc: 'Carport membran eksklusif untuk hunian mewah dengan desain modern minimalis yang mempercantik fasad rumah.',
-    image: 'assets/portfolio_4.png', visible: true, featured: false,
-    tags: ['Carport', 'Residensial', 'Custom']
+    id: 4, title: 'Kanopi Membran Restoran & Balkon',
+    category: 'hospitality', location: 'Jakarta', year: 2024,
+    area: '310 m²', desc: 'Kanopi membran putih bersih untuk area makan outdoor dan selasar restoran, nyaman digunakan di segala cuaca.',
+    image: 'assets/proyek/20190826_164815_Original.jpeg', visible: true, featured: false,
+    tags: ['Restoran', 'Outdoor', 'Membran']
   },
   {
-    id: 5, title: 'Pergola Kafe & Restoran Outdoor',
-    category: 'hospitality', location: 'Bandung', year: 2024,
-    area: '280 m²', desc: 'Kanopi membran atmosferik untuk restoran outdoor modern, menggabungkan estetika dan fungsi sebagai peneduh prima.',
-    image: 'assets/portfolio_5.png', visible: true, featured: false,
-    tags: ['Kafe', 'Outdoor', 'Restoran']
-  },
-  {
-    id: 6, title: 'Kanopi Taman Kota Jakarta',
+    id: 5, title: 'Shelter Membran Taman Kota & Plaza',
     category: 'komersial', location: 'Jakarta Pusat', year: 2023,
-    area: '650 m²', desc: 'Proyek ruang publik berupa kanopi membran ramah lingkungan untuk taman kota, menjadi ikon baru kawasan tersebut.',
-    image: 'assets/portfolio_1.png', visible: true, featured: false,
-    tags: ['Taman Kota', 'Publik', 'Hijau']
+    area: '180 m²', desc: 'Kanopi membran tarik (tensile membrane) untuk area duduk dan taman publik kota dengan desain modern ikonik.',
+    image: 'assets/proyek/DSC01959_Original.jpeg', visible: true, featured: false,
+    tags: ['Taman Kota', 'Tensile', 'Publik']
   },
   {
-    id: 7, title: 'Lapangan Padel Indoor Membran',
-    category: 'olahraga', location: 'Bogor', year: 2024,
-    area: '320 m²', desc: 'Atap membran translucent untuk lapangan padel yang memaksimalkan cahaya alami sambil melindungi dari cuaca.',
-    image: 'assets/portfolio_2.png', visible: true, featured: false,
-    tags: ['Padel', 'Olahraga', 'Translucent']
+    id: 6, title: 'Atap Membran Lengkung Gedung',
+    category: 'komersial', location: 'Tangerang', year: 2024,
+    area: '450 m²', desc: 'Konstruksi atap membran lengkung pada bangunan komersial bertingkat dengan struktur rangka pipa baja presisi.',
+    image: 'assets/proyek/IMG20230223144334_Original.jpeg', visible: true, featured: false,
+    tags: ['Komersial', 'Bentang Lebar', 'Baja']
   },
   {
-    id: 8, title: 'Entrance Canopy Perkantoran',
-    category: 'komersial', location: 'Jakarta Selatan', year: 2022,
-    area: '200 m²', desc: 'Kanopi membran iconic sebagai entrance gedung perkantoran premium yang memberikan kesan pertama yang kuat.',
-    image: 'assets/portfolio_3.png', visible: true, featured: false,
-    tags: ['Office', 'Entrance', 'Premium']
+    id: 7, title: 'Kanopi Membran Lapangan Olahraga',
+    category: 'olahraga', location: 'Bekasi', year: 2023,
+    area: '520 m²', desc: 'Atap membran multi-peak untuk area lapangan olahraga outdoor, tahan angin kencang dan cuaca ekstrem.',
+    image: 'assets/proyek/C360_2014-01-15-18-06-57-875_Original.jpeg', visible: true, featured: false,
+    tags: ['Olahraga', 'Lapangan', 'Multi-Peak']
+  },
+  {
+    id: 8, title: 'Kanopi Teras & Cafe Awning',
+    category: 'residensial', location: 'Jakarta Selatan', year: 2024,
+    area: '140 m²', desc: 'Pemasangan kanopi awning rangka besi untuk area teras dan kafe agar tetap teduh dan estetis.',
+    image: 'assets/proyek/IMG20221112080906_Original.jpeg', visible: true, featured: false,
+    tags: ['Teras', 'Awning', 'Kafe']
+  },
+  {
+    id: 9, title: 'Gazebo Membran Area Publik',
+    category: 'komersial', location: 'Jakarta', year: 2023,
+    area: '160 m²', desc: 'Struktur gazebo membran 4 titik tarik untuk area pejalan kaki dan ruang terbuka hijau.',
+    image: 'assets/proyek/C360_2014-01-30-17-33-21-224_Original.jpeg', visible: true, featured: false,
+    tags: ['Gazebo', 'Publik', 'Tensile']
   }
 ];
 
@@ -160,6 +167,89 @@ async function saveData() {
   } catch (err) {
     console.error('Supabase sync failed:', err);
   }
+}
+
+// ─── PHOTO SIMILARITY DETECTOR (Perceptual Average Hash) ─────────────────────
+function computeImageHash(src) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const size = 8;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, size, size);
+        const data = ctx.getImageData(0, 0, size, size).data;
+        const grays = [];
+        let sum = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          const g = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          grays.push(g);
+          sum += g;
+        }
+        const avg = sum / grays.length;
+        resolve(grays.map(g => (g >= avg ? '1' : '0')).join(''));
+      } catch {
+        resolve(null);
+      }
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+function hashSimilarity(h1, h2) {
+  if (!h1 || !h2 || h1.length !== h2.length) return 0;
+  let same = 0;
+  for (let i = 0; i < h1.length; i++) {
+    if (h1[i] === h2[i]) same++;
+  }
+  return Math.round((same / h1.length) * 100);
+}
+
+async function scanAndGroupPortfolioPhotos() {
+  const report = document.getElementById('similarity-report');
+  if (!report) return;
+  report.style.display = 'block';
+  report.innerHTML = '⏳ Memindai kemiripan foto proyek...';
+
+  const items = state.portfolio;
+  const hashes = await Promise.all(items.map(it => computeImageHash(it.image)));
+  const groups = [];
+  const visited = new Set();
+
+  for (let i = 0; i < items.length; i++) {
+    if (visited.has(i) || !hashes[i]) continue;
+    const group = [{ item: items[i], sim: 100 }];
+    for (let j = i + 1; j < items.length; j++) {
+      if (visited.has(j) || !hashes[j]) continue;
+      const sim = hashSimilarity(hashes[i], hashes[j]);
+      if (sim >= 78) {
+        group.push({ item: items[j], sim });
+        visited.add(j);
+      }
+    }
+    if (group.length > 1) {
+      visited.add(i);
+      groups.push(group);
+    }
+  }
+
+  if (groups.length === 0) {
+    report.innerHTML = '✅ <strong>Semua foto unik!</strong> Tidak ditemukan foto yang sama/duplikat antar proyek.';
+    return;
+  }
+
+  report.innerHTML = `<strong>🔍 Ditemukan ${groups.length} kelompok foto mirip/sama:</strong>` +
+    groups.map((g, idx) => `
+      <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.1);">
+        <div><strong>Kelompok ${idx + 1}:</strong></div>
+        ${g.map(x => `<div style="margin-left:10px;">• ${escapeHtml(x.item.title)} <span style="color:var(--accent-orange);">(${x.sim}% mirip)</span></div>`).join('')}
+      </div>
+    `).join('');
 }
 
 // ─── HELPERS ──────────────────────────────────────────────────────────────────
@@ -921,6 +1011,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   initTestimonial();
   initSmoothScroll();
   initActiveNav();
+
+  const detectBtn = document.getElementById('btn-detect-similar');
+  if (detectBtn) {
+    detectBtn.addEventListener('click', scanAndGroupPortfolioPhotos);
+  }
 
   if (isOwnerMode() && supabaseClient) {
     const { data: { session } } = await supabaseClient.auth.getSession();

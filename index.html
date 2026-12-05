@@ -478,6 +478,11 @@
 
       <!-- TAB LIST -->
       <div class="modal-tab-content active" id="tab-content-list">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+          <span style="font-size:0.85rem;color:var(--text-muted);">Kelompokkan atau cek foto yang sama/mirip:</span>
+          <button type="button" class="btn-outline" id="btn-detect-similar" style="padding:7px 14px;font-size:0.82rem;">🔍 Deteksi Foto Sama</button>
+        </div>
+        <div id="similarity-report" style="display:none;margin-bottom:16px;padding:12px 14px;border-radius:10px;background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.28);font-size:0.85rem;"></div>
         <div class="portfolio-list" id="portfolio-list"></div>
       </div>
 
