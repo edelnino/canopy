@@ -483,12 +483,20 @@ function initLoadMore() {
 function openLightbox(idx) {
   state.lightboxIndex = idx;
   updateLightbox();
-  document.getElementById('lightbox').classList.add('open');
+  const lb = document.getElementById('lightbox');
+  if (lb) {
+    lb.style.display = 'flex';
+    lb.classList.add('open');
+  }
   document.body.style.overflow = 'hidden';
 }
 
 function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('open');
+  const lb = document.getElementById('lightbox');
+  if (lb) {
+    lb.classList.remove('open');
+    lb.style.display = '';
+  }
   document.body.style.overflow = '';
 }
 
