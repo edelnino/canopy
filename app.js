@@ -498,7 +498,26 @@ function updateLightbox() {
   document.getElementById('lightbox-img').src = item.image;
   document.getElementById('lightbox-title').textContent = item.title;
   document.getElementById('lightbox-meta').textContent =
-    [item.location, item.year, item.area].filter(Boolean).join(' · ');
+    [item.location ? `📍 ${item.location}` : '', item.year ? `📅 ${item.year}` : '', item.area ? `📐 ${item.area}` : ''].filter(Boolean).join('  ·  ');
+
+  const catEl = document.getElementById('lightbox-category');
+  if (catEl) catEl.textContent = categoryLabel(item.category);
+
+  const descEl = document.getElementById('lightbox-desc');
+  if (descEl) descEl.textContent = item.desc || 'Pemasangan kanopi membran berkualitas tinggi dengan struktur rangka baja kokoh dan desain presisi.';
+
+  const tagsEl = document.getElementById('lightbox-tags');
+  if (tagsEl) {
+    tagsEl.innerHTML = (item.tags || []).map(t =>
+      `<span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);font-size:0.75rem;color:#fff;">${escapeHtml(t)}</span>`
+    ).join('');
+  }
+
+  const waEl = document.getElementById('lightbox-wa');
+  if (waEl) {
+    const msg = encodeURIComponent(`Hallo Admin, saya tertarik dengan proyek "${item.title}" (${item.area || ''}). Mohon info spesifikasinya!`);
+    waEl.href = `https://wa.me/6281280497710?text=${msg}`;
+  }
 }
 
 function initLightbox() {
