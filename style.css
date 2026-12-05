@@ -1296,3 +1296,45 @@ ul { list-style: none; }
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* 5. Real client & material logo images */
+.client-logo-box {
+  background: rgba(255, 255, 255, 0.96) !important;
+  padding: 10px 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+.client-logo-box img {
+  max-width: 100%;
+  max-height: 48px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.25s ease;
+}
+.client-logo-box:hover img {
+  transform: scale(1.06);
+}
+.materials-block {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.materials-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.materials-header h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 8px;
+}
+.materials-logos {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+@media (max-width: 900px) {
+  .materials-logos { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 520px) {
+  .materials-logos { grid-template-columns: repeat(2, 1fr); }
+}
